@@ -14,7 +14,13 @@
     "test:e2e": "npm run build && node tests/browser.mjs",
     "test:ui": "npm run build && node tests/ui-check.mjs",
     "manual:shots": "node tools/manual-shots.mjs",
-    "test:ranking": "node tools/vendor.mjs && node tests/ranking.mjs"
+    "test:ranking": "node tools/vendor.mjs && node tests/ranking.mjs",
+    "lint": "npm run typecheck -- --noUnusedParameters --noFallthroughCasesInSwitch --allowUnreachableCode false --allowUnusedLabels false && prettier --check --single-quote --no-semi --print-width 106 \"src/**/*.ts\" \"tools/**/*.mjs\" \"tests/**/*.mjs\" \"tests/**/*.js\"",
+    "public:ready": "node tools/check-public.mjs && node tools/check-reference.mjs",
+    "public:check": "npm run public:ready && npm run lint && npm test && npm run build",
+    "test:ci-browser": "npm run build && node tests/ci-browser.mjs",
+    "rulesets:check": "node tools/rulesets.mjs",
+    "rulesets:apply": "node tools/rulesets.mjs --apply"
   },
   "dependencies": {
     "mediabunny": "1.66.8"

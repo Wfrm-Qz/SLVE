@@ -86,3 +86,7 @@ npm run test:ui
 ### 共有するファイル
 
 `public/` はビルド時に配布先へコピーされるため、個人的な動画や設定は置かない。開発用の出力、実験資料、端末設定、認証情報などは `.gitignore` で除外する。共有前に `git status --short --untracked-files=all` と `git diff --cached --name-only` で対象を確認する。
+
+## 開発と公開
+
+変更は `issue/* → develop`、公開は `develop → main` の PR で行う。[ブランチ保護と公開の手順](docs/branch-protection.md) に初回設定と CI の内容を記載している。
