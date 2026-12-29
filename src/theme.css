@@ -1,0 +1,15 @@
+:root {
+  --font-family-sans: 'Noto Sans JP', 'Yu Gothic UI', Meiryo, sans-serif;
+  --ink: var(--color-neutral-solid-gray-900);
+  --dim: var(--color-neutral-solid-gray-700);
+  --paper: var(--color-neutral-white);
+  --rule: var(--color-neutral-solid-gray-536);
+  --canvas: #10172a;
+  --workspace: #f3f6fb;
+  --drop-surface: #f2f7ff;
+  --selection: var(--color-primitive-cyan-300);
+  --scrim: var(--color-neutral-opacity-gray-600);
+  --focus: var(--color-primitive-yellow-300);
+  --key: var(--color-key-900);
+  --error: var(--color-semantic-error-2);
+}

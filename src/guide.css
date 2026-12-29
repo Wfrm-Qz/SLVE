@@ -1,0 +1,196 @@
+#guides {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+#guides button {
+  white-space: nowrap;
+}
+.guide {
+  --modal-dialog-width: 26rem;
+  max-height: 100dvh;
+  padding: env(safe-area-inset-top) max(0.75rem, env(safe-area-inset-right)) env(safe-area-inset-bottom)
+    max(0.75rem, env(safe-area-inset-left));
+}
+.guide .dads-modal-dialog__header {
+  align-items: center;
+}
+.guide .dads-modal-dialog__close {
+  min-height: 44px;
+}
+.guide .dads-modal-dialog__scroll-area {
+  overscroll-behavior: contain;
+  border-color: var(--color-neutral-solid-gray-200);
+}
+.guide .dads-modal-dialog__scroll-area:focus-visible {
+  outline: 3px solid var(--color-neutral-black);
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 6px var(--focus);
+}
+.guide .dads-modal-dialog__body {
+  padding-block: 1.25rem;
+}
+#manual {
+  --modal-dialog-width: 59rem;
+}
+/* Keep page controls stationary when an illustration loads or the topic changes. */
+#manual .dads-modal-dialog__dialog {
+  height: min(47rem, 100dvh);
+}
+#manual .dads-modal-dialog__scroll-area {
+  flex-grow: 1;
+}
+#manual .contents {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+}
+#manual .contents label {
+  flex: none;
+}
+#manual .dads-select {
+  width: 22rem;
+}
+.lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+#instructions {
+  padding: 0;
+  margin: 0;
+  padding-inline-start: 1.5rem;
+}
+#instructions li {
+  padding-inline-start: 0.25rem;
+}
+#instructions li::marker {
+  color: var(--key);
+  font-weight: bold;
+}
+#instructions li + li {
+  margin-top: 1rem;
+}
+#tip {
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  background: var(--drop-surface);
+  border-left: 4px solid var(--key);
+}
+#enlarge {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: center;
+  text-align: center;
+}
+#manualShot {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: min(48dvh, 25rem);
+  border: 1px solid var(--color-neutral-solid-gray-200);
+  border-radius: 0.5rem;
+}
+#enlarge svg {
+  margin-left: 0.25rem;
+}
+#manual .dads-modal-dialog__actions {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.5rem;
+  align-items: center;
+}
+#pageNumber {
+  grid-column: 2;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+}
+#nextPage {
+  justify-self: end;
+}
+
+@media (max-width: 71rem) {
+  #guides button svg {
+    display: none;
+  }
+}
+@media (min-width: 60.01rem) and (max-width: 68rem) {
+  .topbar {
+    column-gap: 0.5rem;
+  }
+  #fileActions svg {
+    display: none;
+  }
+}
+@media (max-width: 60rem) {
+  #guides button svg {
+    display: block;
+  }
+}
+@media (max-width: 49rem) {
+  .lesson {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  #manual .contents {
+    margin-bottom: 1rem;
+  }
+  #manual .dads-select {
+    width: 100%;
+  }
+  #enlarge {
+    grid-row: 1;
+  }
+  #manualShot {
+    max-height: min(42dvh, 24rem);
+  }
+}
+@media (min-width: 36rem) and (max-width: 49rem) and (orientation: landscape) {
+  .lesson {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #enlarge {
+    grid-column: 2;
+  }
+  #manualShot {
+    max-height: 19rem;
+  }
+}
+@media (max-width: 47rem) {
+  #guides {
+    margin-inline: 0;
+    width: 100%;
+    justify-content: center;
+    border-top: 1px solid var(--color-neutral-solid-gray-200);
+  }
+  .topbar {
+    padding-bottom: 0.25rem;
+  }
+}
+@media (max-width: 30rem) {
+  .guide .dads-modal-dialog__heading {
+    font-size: 1.25rem;
+  }
+  .guide .dads-modal-dialog__header {
+    gap: 0.25rem;
+  }
+  .guide .dads-modal-dialog__close {
+    padding-inline: 0.25rem;
+  }
+}
+@media (max-height: 30rem) {
+  .guide .dads-modal-dialog__dialog {
+    row-gap: 0.5rem;
+  }
+  .guide .dads-modal-dialog__header {
+    padding-top: 0.25rem;
+  }
+  #manual .dads-modal-dialog__actions {
+    padding-bottom: 0.5rem;
+  }
+}

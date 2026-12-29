@@ -1,0 +1,553 @@
+{
+  "version": 1,
+  "baseURL": "http://127.0.0.1:5183",
+  "styleRoots": ["src", "index.html"],
+  "tokenFiles": ["src/theme.css"],
+  "vendorDir": "src/ui/dads",
+  "design": {
+    "service": "SLVE（Simple Local Video Editor）。動画を外部に送信しない簡易編集ツール。スマートフォンとPCでMP4またはMOVを端末内で編集してMP4を保存する。",
+    "primaryTask": "動画を選択し、必要な範囲と編集結果を確認して、圧縮の対象と容量を確認後に別名のMP4を書き出す。",
+    "color": "白地にDADSのグレーと青のキー色。映像の周囲は暗色、選択枠は明暗の二重線。エラーは説明文と意味色で示す。",
+    "typography": "端末の日本語サンセリフ。操作部と説明は16pxを基準に本文行高1.7。時間と数字は等幅数字。",
+    "layout": "8pxと4pxを単位にする。上部にアプリ名、正式名称、説明とマニュアル・更新履歴のボタンを置く。案内はダイアログに表示し、編集内容を保持する。PCでは左にプレビューと区間、右に設定。幅60rem以下は4つのタブで編集を切り替え、縦画面はプレビューの下、横長なら右に設定を置く。下部に動画変更と書き出しを固定し、書き出しはモーダルで確認する。"
+  },
+  "components": [
+    {
+      "id": "button",
+      "mode": "official",
+      "selector": ".dads-button",
+      "example": "with-icon"
+    },
+    {
+      "id": "input-text",
+      "mode": "official",
+      "selector": ".dads-input-text__input",
+      "example": "with-form-control-label"
+    },
+    {
+      "id": "form-control-label",
+      "mode": "official",
+      "selector": ".dads-form-control-label",
+      "example": "single"
+    },
+    {
+      "id": "select",
+      "mode": "official",
+      "selector": ".dads-select__select",
+      "example": "with-form-control-label"
+    },
+    {
+      "id": "checkbox",
+      "mode": "official",
+      "selector": ".dads-checkbox__input",
+      "example": "playground"
+    },
+    {
+      "id": "link",
+      "mode": "official",
+      "selector": ".dads-link",
+      "example": "new-tab"
+    },
+    {
+      "id": "modal-dialog",
+      "mode": "official",
+      "selector": ".dads-modal-dialog",
+      "example": "inner-scroll"
+    },
+    {
+      "id": "file-upload",
+      "mode": "adapted",
+      "selector": "#welcome, #file, #change",
+      "example": "non-expanding-drop-area",
+      "reason": "端末内の動画1本を選択またはドロップし、既存の入力解析に直接渡す。送信用の一覧や外部処理は使わない。",
+      "check": "Tabで動画選択に移り、未対応ファイルで修正方法を確認後、対応動画を選び直す。"
+    },
+    {
+      "id": "progress-indicator",
+      "mode": "adapted",
+      "selector": "#progress, #status",
+      "example": "linear-fill",
+      "reason": "圧縮の段階ごとに進捗が更新されるため既存のネイティブprogressと状態通知を組み合わせる。",
+      "check": "中止と再実行、容量超過、完了通知と再ダウンロードを確認する。"
+    },
+    {
+      "id": "tab",
+      "mode": "adapted",
+      "selector": "#tools",
+      "example": "basic-aria",
+      "reason": "狭い画面のみ、同一のプレビューを見ながら4種類の編集欄を切り替える。横幅のある画面では全欄を同時に表示する。",
+      "check": "タップ、矢印、Home、Endで選択とフォーカスが同期し、画面回転や入力エラー時にも設定を失わないことを確認する。"
+    },
+    {
+      "id": "custom-timeline",
+      "mode": "custom",
+      "selector": "#seek, #back, #play, #next",
+      "reference": "https://design.digital.go.jp/dads/guidance/local-design-system/",
+      "reason": "フレームの参照位置と保存区間をサムネイル上に重ねて示す。",
+      "check": "矢印、再生・一時停止、フレーム番号、時刻入力とスライダーの読み上げ値の同期を確認する。"
+    },
+    {
+      "id": "custom-crop",
+      "mode": "custom",
+      "selector": "#box, #preview",
+      "reference": "https://design.digital.go.jp/dads/guidance/local-design-system/",
+      "reason": "映像上で切り抜き枠の位置と寸法を試せるようにする。",
+      "check": "四隅、枠全体のドラッグと数値欄による移動・変更、出力画素を検査する。"
+    },
+    {
+      "id": "custom-volume",
+      "mode": "custom",
+      "selector": "#volume",
+      "reference": "https://design.digital.go.jp/dads/guidance/local-design-system/",
+      "reason": "音量の連続調整と数値の直接入力を併用する。",
+      "check": "Home・End、左右の端、数値欄、音声なしの説明を確認する。"
+    },
+    {
+      "id": "custom-color",
+      "mode": "custom",
+      "selector": "#color",
+      "reference": "https://design.digital.go.jp/dads/guidance/local-design-system/",
+      "reason": "文字に任意の色を指定するためブラウザの色選択を使う。",
+      "check": "ラベル、フォーカス、色を変更した文字のプレビューを確認する。"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "start",
+      "path": "/",
+      "ready": "#choose",
+      "steps": [],
+      "expect": [
+        { "selector": "header h1", "text": "SLVE" },
+        { "selector": "header .full-name", "text": "Simple Local Video Editor" },
+        { "selector": "header .privacy", "text": "動画を外部に送信しない簡易編集ツール" },
+        { "selector": "footer", "text": "SLVE v0.1" },
+        {
+          "selector": "#welcome",
+          "text": "動画を選ぶ"
+        }
+      ]
+    },
+    {
+      "id": "manual",
+      "path": "/",
+      "ready": "#choose",
+      "steps": [
+        { "action": "press", "value": "Tab" },
+        { "action": "focused", "selector": "#openManual" },
+        { "action": "press", "value": "Enter" },
+        { "action": "click", "selector": "#nextPage" }
+      ],
+      "expect": [
+        { "selector": "#manualTitle", "text": "操作マニュアル" },
+        { "selector": "#pageNumber", "text": "2 / 7" },
+        { "selector": "#manualShot", "attribute": "src", "value": "./manual/range.png" }
+      ]
+    },
+    {
+      "id": "manual-jump",
+      "path": "/?fixture=frames",
+      "ready": "#editor",
+      "steps": [
+        { "action": "click", "selector": "#openManual" },
+        { "action": "select", "selector": "#topic", "value": "save" },
+        { "action": "click", "selector": "#previousPage" }
+      ],
+      "expect": [
+        { "selector": "#pageNumber", "text": "6 / 7" },
+        { "selector": "#instructions", "text": "容量上限" }
+      ]
+    },
+    {
+      "id": "manual-return",
+      "path": "/?fixture=frames",
+      "ready": "#editor",
+      "steps": [
+        { "action": "click", "selector": "#next" },
+        { "action": "click", "selector": "#openManual" },
+        { "action": "press", "value": "ArrowRight" },
+        { "action": "press", "value": "Escape" }
+      ],
+      "expect": [
+        { "selector": "#openManual", "focused": true },
+        { "selector": "#seek", "attribute": "aria-valuetext", "value": "1 フレーム、00:00.033" }
+      ]
+    },
+    {
+      "id": "history",
+      "path": "/",
+      "ready": "#choose",
+      "steps": [{ "action": "click", "selector": "#openHistory" }],
+      "expect": [
+        { "selector": "#historyTitle", "text": "更新履歴", "focused": true },
+        { "selector": "#historyContent", "text": "作成" }
+      ]
+    },
+    {
+      "id": "keyboard",
+      "path": "/",
+      "ready": "#choose",
+      "steps": [
+        { "action": "press", "value": "Tab" },
+        { "action": "focused", "selector": "#openManual" },
+        { "action": "press", "value": "Tab" },
+        { "action": "focused", "selector": "#openHistory" },
+        {
+          "action": "press",
+          "value": "Tab"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#choose",
+          "focused": true
+        }
+      ]
+    },
+    {
+      "id": "file-error",
+      "path": "/?fixture=invalid",
+      "ready": "#alert",
+      "steps": [],
+      "expect": [
+        {
+          "selector": "#alert",
+          "text": "読み込めません"
+        },
+        {
+          "selector": "#choose",
+          "text": "動画を選ぶ"
+        }
+      ]
+    },
+    {
+      "id": "edit",
+      "path": "/?fixture=frames",
+      "ready": "#editor",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#next"
+        },
+        {
+          "action": "press",
+          "value": "ArrowRight"
+        }
+      ],
+      "expect": [
+        { "selector": "header h1", "text": "SLVE" },
+        { "selector": "header .full-name", "text": "Simple Local Video Editor" },
+        { "selector": "header .privacy", "text": "動画を外部に送信しない簡易編集ツール" },
+        { "selector": "#export", "text": "書き出し" },
+        {
+          "selector": "#info",
+          "text": "240 フレーム"
+        },
+        {
+          "selector": "#seek",
+          "attribute": "aria-valuetext",
+          "value": "2 フレーム、00:00.067"
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "path": "/?fixture=frames",
+      "ready": "#editor",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": "#firstTime",
+          "value": "1"
+        },
+        {
+          "action": "press",
+          "value": "Tab"
+        },
+        {
+          "action": "fill",
+          "selector": "#lastTime",
+          "value": "2"
+        },
+        {
+          "action": "press",
+          "value": "Tab"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#summary",
+          "text": "30 フレーム"
+        }
+      ]
+    },
+    {
+      "id": "time-error",
+      "path": "/?fixture=frames",
+      "ready": "#editor",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": "#firstTime",
+          "value": "00:72"
+        },
+        {
+          "action": "press",
+          "value": "Enter"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#firstTime",
+          "attribute": "aria-invalid",
+          "value": "true",
+          "focused": true
+        },
+        {
+          "selector": "#firstError",
+          "text": "秒数"
+        }
+      ]
+    },
+    {
+      "id": "time-corrected",
+      "path": "/?fixture=frames",
+      "ready": "#editor",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": "#firstTime",
+          "value": "00:72"
+        },
+        {
+          "action": "press",
+          "value": "Enter"
+        },
+        {
+          "action": "visible",
+          "selector": "#firstError"
+        },
+        {
+          "action": "fill",
+          "selector": "#firstTime",
+          "value": "1"
+        },
+        {
+          "action": "press",
+          "value": "Enter"
+        },
+        {
+          "action": "click",
+          "selector": "#export"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#plan",
+          "text": "210 フレーム"
+        }
+      ]
+    },
+    {
+      "id": "volume",
+      "path": "/?fixture=frames",
+      "ready": "#editor",
+      "steps": [
+        { "action": "click", "selector": "#tools:not([hidden]) #volumeTab, #editor:has(#tools[hidden]) #volumeTitle" }
+      ],
+      "expect": [
+        { "selector": "#soundInfo", "text": "音声トラックなし" }
+      ]
+    },
+    {
+      "id": "crop",
+      "path": "/?fixture=frames",
+      "ready": "#editor",
+      "steps": [
+        { "action": "click", "selector": "#tools:not([hidden]) #cropTab, #editor:has(#tools[hidden]) label[for=w]" }
+      ],
+      "expect": [
+        { "selector": "#cropHint", "text": "四隅" }
+      ]
+    },
+    {
+      "id": "caption",
+      "path": "/?fixture=frames",
+      "ready": "#editor",
+      "steps": [
+        { "action": "click", "selector": "#tools:not([hidden]) #cropTab, #editor:has(#tools[hidden]) label[for=w]" },
+        {
+          "action": "fill",
+          "selector": "#w",
+          "value": "480"
+        },
+        {
+          "action": "press",
+          "value": "Tab"
+        },
+        {
+          "action": "click",
+          "selector": "#tools:not([hidden]) #captionTab, #editor:has(#tools[hidden]) label[for=text]"
+        },
+        {
+          "action": "fill",
+          "selector": "#text",
+          "value": "春の訪れ"
+        },
+        {
+          "action": "click",
+          "selector": "#addCaption"
+        },
+        {
+          "action": "fill",
+          "selector": "#text",
+          "value": "湖畔"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#captionIndex",
+          "text": "湖畔"
+        },
+        {
+          "selector": "#text",
+          "focused": true
+        }
+      ]
+    },
+    {
+      "id": "limit-error",
+      "path": "/?fixture=frames",
+      "ready": "#editor",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#export"
+        },
+        {
+          "action": "fill",
+          "selector": "#limit",
+          "value": "0"
+        },
+        {
+          "action": "click",
+          "selector": "#run"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#limit",
+          "attribute": "aria-invalid",
+          "value": "true",
+          "focused": true
+        },
+        {
+          "selector": "#limitError",
+          "text": "上限"
+        }
+      ]
+    },
+    {
+      "id": "reencode",
+      "path": "/?fixture=frames",
+      "ready": "#editor",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#export"
+        },
+        {
+          "action": "fill",
+          "selector": "#limit",
+          "value": "0.1"
+        },
+        {
+          "action": "click",
+          "selector": "#run"
+        },
+        {
+          "action": "visible",
+          "selector": "#full"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#status",
+          "text": "上限超過"
+        },
+        {
+          "selector": "#run",
+          "text": "全体再エンコード"
+        }
+      ]
+    },
+    {
+      "id": "corrected",
+      "path": "/?fixture=frames",
+      "ready": "#editor",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#export"
+        },
+        {
+          "action": "fill",
+          "selector": "#limit",
+          "value": "0"
+        },
+        {
+          "action": "click",
+          "selector": "#run"
+        },
+        {
+          "action": "visible",
+          "selector": "#limitError"
+        },
+        {
+          "action": "fill",
+          "selector": "#limit",
+          "value": "2"
+        },
+        {
+          "action": "click",
+          "selector": "#run"
+        },
+        {
+          "action": "visible",
+          "selector": "#save"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#status",
+          "text": "書き出し完了"
+        },
+        {
+          "selector": "#save",
+          "text": "再ダウンロード"
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "path": "/?fixture=frames",
+      "ready": "#editor",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#export"
+        },
+        {
+          "action": "press",
+          "value": "Escape"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#export",
+          "focused": true
+        }
+      ]
+    }
+  ]
+}

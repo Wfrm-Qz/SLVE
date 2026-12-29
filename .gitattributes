@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.mp4 binary
+*.png binary
+*.wasm binary
+# Preserve upstream bytes for the build-time integrity checks.
+/vendor/vmaf/* -text

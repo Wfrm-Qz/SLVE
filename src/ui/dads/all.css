@@ -1,0 +1,8 @@
+@import "./src/global.css";
+@import "./src/components/button/button.css";
+@import "./src/components/input-text/input-text.css";
+@import "./src/components/form-control-label/form-control-label.css";
+@import "./src/components/select/select.css";
+@import "./src/components/checkbox/checkbox.css";
+@import "./src/components/link/link.css";
+@import "./src/components/modal-dialog/modal-dialog.css";
