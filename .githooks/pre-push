@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+cr="$(printf '\r')"
+while read -r local_ref local_sha remote_ref remote_sha
+do
+  case "${remote_ref%"$cr"}" in
+    refs/heads/main|refs/heads/develop)
+      echo "Use a pull request. Direct changes to $remote_ref are blocked." >&2
+      exit 1
+      ;;
+  esac
+done
+npm run public:check
