@@ -90,3 +90,11 @@ npm run test:ui
 ## 開発と公開
 
 変更は `issue/* → develop`、公開は `develop → main` の PR で行う。[ブランチ保護と公開の手順](docs/branch-protection.md) に初回設定と CI の内容を記載している。
+
+## ライセンス
+
+SLVE 本体のソースコードとプロジェクト文書は [MIT License](LICENSE) で提供する。著作権表示は `Copyright (c) 2026 Wfrm-Qz`。
+
+同梱する第三者のコード、デザイン資材、モデルには、それぞれのライセンスが適用される。対象には Mediabunny（MPL 2.0）、[デジタル庁デザインシステムの CSS](src/ui/dads/LICENSE)（MIT）、[libvmaf と VMAF モデルなど](vendor/vmaf/NOTICES.txt) が含まれる。
+
+アプリのフッターにある「ライセンス」から本体の許諾文と第三者の表示事項を、「GitHub」から [SLVE のリポジトリ](https://github.com/Wfrm-Qz/SLVE) を開ける。

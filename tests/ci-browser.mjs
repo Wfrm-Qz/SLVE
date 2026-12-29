@@ -1,7 +1,7 @@
 // Cross-platform check of the distribution. Full editing tests still run via test:e2e.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
@@ -26,6 +26,27 @@ try {
     return route.abort()
   })
   await page.goto(origin)
+  const footer = page.locator('footer')
+  const repository = footer.getByRole('link', { name: /GitHub/ })
+  assert(await repository.isVisible())
+  assert.equal(await repository.getAttribute('href'), 'https://github.com/Wfrm-Qz/SLVE')
+  assert.equal(await repository.getAttribute('target'), '_blank')
+  assert.match(await repository.getAttribute('rel'), /\bnoopener\b/)
+  const license = footer.getByRole('link', { name: /ライセンス/ })
+  assert(await license.isVisible())
+  const noticesUrl = await license.evaluate((link) => link.href)
+  assert.equal(noticesUrl, new URL('notices.txt', origin).href)
+  const response = await page.request.get(noticesUrl)
+  assert(response.ok())
+  const notices = await response.text()
+  for (const path of [
+    'LICENSE',
+    'src/ui/dads/LICENSE',
+    'node_modules/mediabunny/LICENSE',
+    'vendor/vmaf/NOTICES.txt',
+  ]) {
+    assert(notices.includes(readFileSync(path, 'utf8').trim()), 'Missing notice from ' + path)
+  }
   await page.evaluate(async () => {
     await WebAssembly.compileStreaming(fetch('/metric.wasm'))
   })

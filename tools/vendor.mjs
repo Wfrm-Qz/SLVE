@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
+const { version } = JSON.parse(readFileSync('package.json', 'utf8'))
 const sha = (b) => createHash('sha256').update(b).digest('hex')
 const vendor = 'vendor/vmaf/'
 const js = readFileSync(vendor + 'metric.js'),
@@ -24,7 +25,9 @@ writeFileSync('public/metric.wasm', wasm)
 writeFileSync(
   'public/notices.txt',
   [
-    'SLVE 0.1.0 / Third-party notices',
+    `SLVE ${version} / Application license`,
+    readFileSync('LICENSE', 'utf8').trimEnd(),
+    `SLVE ${version} / Third-party notices`,
     readFileSync('src/ui/dads/NOTICE.md', 'utf8'),
     readFileSync('src/ui/dads/LICENSE', 'utf8'),
     'Mediabunny 1.66.8 (MPL 2.0), unmodified source available at',
